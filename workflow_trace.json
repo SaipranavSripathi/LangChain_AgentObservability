@@ -1,0 +1,227 @@
+[
+  {
+    "id": "e66519d7-4ed2-4356-ab65-91a0f8afd8c1",
+    "name": "workflow/run_agent",
+    "run_type": "chain",
+    "parent_id": null,
+    "start_time": 1775946503.187584,
+    "end_time": 1775946505.0770628,
+    "duration_ms": 1889.48,
+    "inputs": {
+      "question": "I am asking about 'TechCorp'. Who is the CEO and what is the vacation policy?"
+    },
+    "outputs": {
+      "output": "Thought: The get_company_policy tool was still unable to find the vacation policy for TechCorp, even with the CEO's name. In this case, I can conclude that the vacation policy for TechCorp is not available through the get_company_policy tool, and the only information found was the CEO's name, Jane Doe.\n\nThe CEO of TechCorp is Jane Doe, but the vacation policy is not available."
+    },
+    "children": [
+      {
+        "id": "7ab5541a-8b1e-4ba6-990e-1af027cf7ba9",
+        "name": "ChatGroq (step 1)",
+        "run_type": "llm",
+        "parent_id": "e66519d7-4ed2-4356-ab65-91a0f8afd8c1",
+        "start_time": 1775946503.1875992,
+        "end_time": 1775946503.880058,
+        "duration_ms": 692.46,
+        "inputs": {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Use tools if needed.\nAVAILABLE TOOLS: get_company_policy, web_search\nFormat: Thought: <reasoning>\nAction: tool_name(args)"
+            },
+            {
+              "role": "user",
+              "content": "I am asking about 'TechCorp'. Who is the CEO and what is the vacation policy?"
+            }
+          ]
+        },
+        "outputs": {
+          "content": "Thought: To find the CEO and vacation policy of TechCorp, I need to use the get_company_policy tool to retrieve the company's policy information and the web_search tool to find the latest information about the company's leadership.\n\nAction: get_company_policy(company_name=\"TechCorp\", policy_type=\"vacation_policy\")\nAction: web_search(query=\"TechCorp CEO\")",
+          "model": "llama-3.3-70b-versatile",
+          "prompt_tokens": 90,
+          "completion_tokens": 74
+        },
+        "children": []
+      },
+      {
+        "id": "c6fc4d1c-0b63-49b6-b4de-6598e4fd60ce",
+        "name": "get_company_policy",
+        "run_type": "tool",
+        "parent_id": "e66519d7-4ed2-4356-ab65-91a0f8afd8c1",
+        "start_time": 1775946503.8801768,
+        "end_time": 1775946503.88022,
+        "duration_ms": 0.04,
+        "inputs": {
+          "arg": "company_name=\"TechCorp\", policy_type=\"vacation_policy"
+        },
+        "outputs": {
+          "result": "Policy not found."
+        },
+        "children": []
+      },
+      {
+        "id": "bb912a62-4ba4-455c-aeb1-5769932d02cc",
+        "name": "ChatGroq (step 2)",
+        "run_type": "llm",
+        "parent_id": "e66519d7-4ed2-4356-ab65-91a0f8afd8c1",
+        "start_time": 1775946503.880244,
+        "end_time": 1775946504.3510458,
+        "duration_ms": 470.8,
+        "inputs": {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Use tools if needed.\nAVAILABLE TOOLS: get_company_policy, web_search\nFormat: Thought: <reasoning>\nAction: tool_name(args)"
+            },
+            {
+              "role": "user",
+              "content": "I am asking about 'TechCorp'. Who is the CEO and what is the vacation policy?"
+            },
+            {
+              "role": "assistant",
+              "content": "Thought: To find the CEO and vacation policy of TechCorp, I need to use the get_company_policy tool to retrieve the company's policy information and the web_search tool to find the latest information about the company's leadership.\n\nAction: get_company_policy(company_name=\"TechCorp\", policy_type=\"vacation_policy\")\nAction: web_search(query=\"TechCorp CEO\")"
+            },
+            {
+              "role": "user",
+              "content": "Observation: Policy not found."
+            }
+          ]
+        },
+        "outputs": {
+          "content": "Thought: The get_company_policy tool was unable to find the vacation policy for TechCorp. This could be due to the policy not being available or not being up-to-date. In this case, I can try to find more general information about TechCorp's vacation policy and CEO through a web search.\n\nAction: web_search(query=\"TechCorp vacation policy\")\nAction: web_search(query=\"TechCorp CEO\")",
+          "model": "llama-3.3-70b-versatile",
+          "prompt_tokens": 180,
+          "completion_tokens": 82
+        },
+        "children": []
+      },
+      {
+        "id": "dcb70570-dd6f-4f49-915c-9687ee3da258",
+        "name": "web_search",
+        "run_type": "tool",
+        "parent_id": "e66519d7-4ed2-4356-ab65-91a0f8afd8c1",
+        "start_time": 1775946504.3511941,
+        "end_time": 1775946504.351247,
+        "duration_ms": 0.05,
+        "inputs": {
+          "arg": "query=\"TechCorp vacation policy"
+        },
+        "outputs": {
+          "result": "Search result for query=\"TechCorp vacation policy: The current CEO of the company is Jane Doe."
+        },
+        "children": []
+      },
+      {
+        "id": "2c6d4302-ea8f-4090-91c7-fb0a79aa24ff",
+        "name": "ChatGroq (step 3)",
+        "run_type": "llm",
+        "parent_id": "e66519d7-4ed2-4356-ab65-91a0f8afd8c1",
+        "start_time": 1775946504.3512902,
+        "end_time": 1775946504.744867,
+        "duration_ms": 393.58,
+        "inputs": {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Use tools if needed.\nAVAILABLE TOOLS: get_company_policy, web_search\nFormat: Thought: <reasoning>\nAction: tool_name(args)"
+            },
+            {
+              "role": "user",
+              "content": "I am asking about 'TechCorp'. Who is the CEO and what is the vacation policy?"
+            },
+            {
+              "role": "assistant",
+              "content": "Thought: To find the CEO and vacation policy of TechCorp, I need to use the get_company_policy tool to retrieve the company's policy information and the web_search tool to find the latest information about the company's leadership.\n\nAction: get_company_policy(company_name=\"TechCorp\", policy_type=\"vacation_policy\")\nAction: web_search(query=\"TechCorp CEO\")"
+            },
+            {
+              "role": "user",
+              "content": "Observation: Policy not found."
+            },
+            {
+              "role": "assistant",
+              "content": "Thought: The get_company_policy tool was unable to find the vacation policy for TechCorp. This could be due to the policy not being available or not being up-to-date. In this case, I can try to find more general information about TechCorp's vacation policy and CEO through a web search.\n\nAction: web_search(query=\"TechCorp vacation policy\")\nAction: web_search(query=\"TechCorp CEO\")"
+            },
+            {
+              "role": "user",
+              "content": "Observation: Search result for query=\"TechCorp vacation policy: The current CEO of the company is Jane Doe."
+            }
+          ]
+        },
+        "outputs": {
+          "content": "Thought: The web search results were able to find the CEO of TechCorp, Jane Doe, but not the specific vacation policy. However, since the CEO's name was found, I can try to use the get_company_policy tool again with the CEO's name to see if it can provide more information about the company's policies.\n\nAction: get_company_policy(company_name=\"TechCorp\", policy_type=\"vacation_policy\", CEO=\"Jane Doe\")",
+          "model": "llama-3.3-70b-versatile",
+          "prompt_tokens": 294,
+          "completion_tokens": 90
+        },
+        "children": []
+      },
+      {
+        "id": "e67c8beb-73a4-4094-b489-0f54b4e0357c",
+        "name": "get_company_policy",
+        "run_type": "tool",
+        "parent_id": "e66519d7-4ed2-4356-ab65-91a0f8afd8c1",
+        "start_time": 1775946504.744929,
+        "end_time": 1775946504.744946,
+        "duration_ms": 0.02,
+        "inputs": {
+          "arg": "company_name=\"TechCorp\", policy_type=\"vacation_policy\", CEO=\"Jane Doe"
+        },
+        "outputs": {
+          "result": "Policy not found."
+        },
+        "children": []
+      },
+      {
+        "id": "7aa3f6db-db15-4961-b1b5-0b8b035a79d5",
+        "name": "ChatGroq (step 4)",
+        "run_type": "llm",
+        "parent_id": "e66519d7-4ed2-4356-ab65-91a0f8afd8c1",
+        "start_time": 1775946504.7449632,
+        "end_time": 1775946505.076992,
+        "duration_ms": 332.03,
+        "inputs": {
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful assistant. Use tools if needed.\nAVAILABLE TOOLS: get_company_policy, web_search\nFormat: Thought: <reasoning>\nAction: tool_name(args)"
+            },
+            {
+              "role": "user",
+              "content": "I am asking about 'TechCorp'. Who is the CEO and what is the vacation policy?"
+            },
+            {
+              "role": "assistant",
+              "content": "Thought: To find the CEO and vacation policy of TechCorp, I need to use the get_company_policy tool to retrieve the company's policy information and the web_search tool to find the latest information about the company's leadership.\n\nAction: get_company_policy(company_name=\"TechCorp\", policy_type=\"vacation_policy\")\nAction: web_search(query=\"TechCorp CEO\")"
+            },
+            {
+              "role": "user",
+              "content": "Observation: Policy not found."
+            },
+            {
+              "role": "assistant",
+              "content": "Thought: The get_company_policy tool was unable to find the vacation policy for TechCorp. This could be due to the policy not being available or not being up-to-date. In this case, I can try to find more general information about TechCorp's vacation policy and CEO through a web search.\n\nAction: web_search(query=\"TechCorp vacation policy\")\nAction: web_search(query=\"TechCorp CEO\")"
+            },
+            {
+              "role": "user",
+              "content": "Observation: Search result for query=\"TechCorp vacation policy: The current CEO of the company is Jane Doe."
+            },
+            {
+              "role": "assistant",
+              "content": "Thought: The web search results were able to find the CEO of TechCorp, Jane Doe, but not the specific vacation policy. However, since the CEO's name was found, I can try to use the get_company_policy tool again with the CEO's name to see if it can provide more information about the company's policies.\n\nAction: get_company_policy(company_name=\"TechCorp\", policy_type=\"vacation_policy\", CEO=\"Jane Doe\")"
+            },
+            {
+              "role": "user",
+              "content": "Observation: Policy not found."
+            }
+          ]
+        },
+        "outputs": {
+          "content": "Thought: The get_company_policy tool was still unable to find the vacation policy for TechCorp, even with the CEO's name. In this case, I can conclude that the vacation policy for TechCorp is not available through the get_company_policy tool, and the only information found was the CEO's name, Jane Doe.\n\nThe CEO of TechCorp is Jane Doe, but the vacation policy is not available.",
+          "model": "llama-3.3-70b-versatile",
+          "prompt_tokens": 400,
+          "completion_tokens": 82
+        },
+        "children": []
+      }
+    ]
+  }
+]
